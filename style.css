@@ -1,0 +1,152 @@
+/* ===== LOVE SECTION ===== */
+
+.love-container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  position:relative;
+  z-index:2;
+}
+
+.love-box{
+  width:100%;
+  max-width:650px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  border-radius:30px;
+  padding:60px 40px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(194,24,91,0.3);
+  position:relative;
+  overflow:hidden;
+}
+
+.love-box::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,0.05),
+    transparent
+  );
+  pointer-events:none;
+}
+
+.love-heart{
+  font-size:5rem;
+  animation:heartBeat 1.5s infinite;
+  margin-bottom:20px;
+}
+
+.love-title{
+  font-family:'Playfair Display', serif;
+  font-size:clamp(2.5rem,6vw,4rem);
+  color:white;
+  margin-bottom:15px;
+}
+
+.love-text{
+  color:rgba(255,255,255,0.8);
+  font-size:1.2rem;
+  line-height:1.8;
+  margin-bottom:40px;
+}
+
+.love-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:30px;
+  flex-wrap:wrap;
+  position:relative;
+  min-height:120px;
+}
+
+.yes-btn,
+.no-btn{
+  padding:16px 40px;
+  border:none;
+  border-radius:50px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:0.3s ease;
+  font-family:'Cormorant Garamond', serif;
+  font-weight:bold;
+  position:relative;
+}
+
+.yes-btn{
+  background:linear-gradient(135deg,#ff4d88,#c2185b);
+  color:white;
+  box-shadow:0 10px 30px rgba(255,77,136,0.4);
+}
+
+.yes-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 15px 40px rgba(255,77,136,0.6);
+}
+
+.no-btn{
+  background:white;
+  color:#c2185b;
+  position:absolute;
+}
+
+.love-message{
+  display:none;
+  margin-top:35px;
+  font-size:2rem;
+  color:#ffd1e3;
+  font-family:'Great Vibes', cursive;
+  animation:fadeUp 0.8s ease;
+}
+
+/* Floating Hearts */
+.flying-heart{
+  position:fixed;
+  font-size:2rem;
+  pointer-events:none;
+  animation:flyHeart 3s linear forwards;
+  z-index:9999;
+}
+
+@keyframes flyHeart{
+  0%{
+    transform:translateY(0) scale(0.5);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-500px) scale(1.8);
+    opacity:0;
+  }
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+  .love-box{
+    padding:45px 20px;
+  }
+
+  .love-title{
+    font-size:2.3rem;
+  }
+
+  .love-text{
+    font-size:1rem;
+  }
+
+  .yes-btn,
+  .no-btn{
+    width:140px;
+    padding:14px 20px;
+  }
+
+  .love-buttons{
+    gap:20px;
+  }
+}
